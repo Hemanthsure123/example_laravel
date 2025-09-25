@@ -11,10 +11,11 @@ class ExpensesImport implements ToModel, WithHeadingRow
     public function model(array $row)
     {
         return new Expense([
-            'amount' => $row['amount'],  // CSV column names must match (case-sensitive)
+            'amount' => $row['amount'],
             'category' => $row['category'],
-            'date' => $row['date'],  // Expect format like '2023-10-01'
-            'notes' => $row['notes'] ?? null,  // Optional
+            'date' => $row['date'],
+            'notes' => $row['notes'] ?? null,
+            'user_id' => auth()->id(),  // Current user
         ]);
     }
 }

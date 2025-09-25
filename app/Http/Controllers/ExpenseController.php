@@ -25,7 +25,8 @@ class ExpenseController extends Controller
             'date' => 'required|date',
             'notes' => 'nullable|string',
         ]);
-
+        $data = $request->all();
+        $data['user_id'] = Auth::id();
         Expense::create($request->all());
 
         return redirect()->back()->with('success', 'Expense added successfully!');

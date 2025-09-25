@@ -22,7 +22,7 @@ class ExpensesExport implements FromCollection, WithHeadings
 
     public function collection()
     {
-        $query = Expense::query();
+        $query = Expense::where('user_id', auth()->id());
 
         if ($this->fromDate) {
             $query->where('date', '>=', $this->fromDate);
